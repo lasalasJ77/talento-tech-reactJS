@@ -1,22 +1,32 @@
 
-function CartWidget() {
-  // Por ahora mostramos cero productos.
-  // Más adelante obtendremos este valor
-  // directamente desde CartContext.
+import { Link } from 'react-router-dom';
+import { useCart } from '../../context/CartContext';
 
-  const cartQuantity = 0;
+const CartWidget = () => {
+
+  const { getCartQuantity } = useCart();
+
+  const quantity = getCartQuantity();
 
   return (
-    <div className="cart-widget">
-      <span className="cart-icon" aria-hidden="true">
+    <Link
+      to="/carrito"
+      className="cart-widget"
+      aria-label="Ver carrito de compras"
+    >
+      <span className="cart-widget-icon">
         🛒
       </span>
 
-      <span className="cart-counter">
-        {cartQuantity}
+      <span className="cart-widget-text">
+        Carrito
       </span>
-    </div>
+
+      <span className="cart-widget-count">
+        {quantity}
+      </span>
+    </Link>
   );
-}
+};
 
 export default CartWidget;

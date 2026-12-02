@@ -1,5 +1,5 @@
 
-import NavBar from './NavBar';
+import AppNavbar from './../AppNavbar';
 
 function Header() {
   return (
@@ -20,7 +20,7 @@ function Header() {
       </div>
 
       {/* Navegación principal */}
-      <NavBar />
+      <AppNavbar />
 
     </header>
   );

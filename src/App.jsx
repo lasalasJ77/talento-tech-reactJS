@@ -1,55 +1,54 @@
+import { Routes, Route } from "react-router-dom";
 
-import { Routes, Route } from 'react-router-dom';
+import Layout from "./components/layout/Layout";
 
-import Layout from './components/layout/Layout';
+import Products from "./pages/Products";
+import ProductDetail from "./pages/ProductDetail";
+import Cart from "./pages/Cart";
+import AdminLogin from "./pages/AdminLogin";
 
-import Products from './pages/Products';
+import AdminPanel from "./pages/AdminPanel";
+import AdminProductForm from "./pages/AdminProductForm";
 
-function Home() {
+import AdminLayout from "./components/admin/AdminLayout";
+import ProtectedRoute from "./components/admin/ProtectedRoute";
 
-  return (
-    <section className="home-page">
-
-      <span className="home-label">
-        BIENVENIDO A TECHSTORE
-      </span>
-
-      <h2>
-        La tecnología que necesitás,
-        <span> en un solo lugar.</span>
-      </h2>
-
-      <p>
-        Descubrí nuestros productos tecnológicos
-        y encontrá todo lo que necesitás.
-      </p>
-
-    </section>
-  );
-
-}
+import './styles/admin.css';
+import './styles/admin-form.css';
 
 function App() {
-
   return (
     <Routes>
-
+      {/* Rutas públicas */}
       <Route path="/" element={<Layout />}>
+        <Route path="/admin/login" element={<AdminLogin />} />
 
-        {/* Página principal */}
-        <Route index element={<Home />} />
+        <Route index element={<Products />} />
 
-        {/* Catálogo de productos */}
-        <Route
-          path="productos"
-          element={<Products />}
-        />
+        <Route path="productos" element={<Products />} />
 
+        <Route path="producto/:id" element={<ProductDetail />} />
+
+        <Route path="carrito" element={<Cart />} />
       </Route>
 
+      {/* Ruta de acceso administrativo */}
+      {/* Administración: rutas protegidas */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute>
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<AdminPanel />} />
+
+        <Route path="productos/nuevo" element={<AdminProductForm />} />
+        <Route path="productos/editar/:id" element={<AdminProductForm />} />
+      </Route>
     </Routes>
   );
-
 }
 
 export default App;

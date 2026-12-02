@@ -11,16 +11,6 @@ function NavBar() {
       <div className="navbar-links">
 
         <NavLink
-          to="/"
-          className={({ isActive }) =>
-            isActive ? 'nav-link active' : 'nav-link'
-          }
-          end
-        >
-          Inicio
-        </NavLink>
-
-        <NavLink
           to="/productos"
           className={({ isActive }) =>
             isActive ? 'nav-link active' : 'nav-link'
@@ -32,13 +22,7 @@ function NavBar() {
       </div>
 
       {/* Acceso al carrito */}
-      <NavLink
-        to="/carrito"
-        className="cart-link"
-        aria-label="Ver carrito de compras"
-      >
         <CartWidget />
-      </NavLink>
 
     </nav>
   );

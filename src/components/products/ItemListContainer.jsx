@@ -1,118 +1,79 @@
+import { useEffect, useState } from "react";
 
-import { useEffect, useState } from 'react';
+import { collection, onSnapshot } from "firebase/firestore";
 
-import ItemList from './ItemList';
+import { db } from "../../firebase/config";
 
-function ItemListContainer() {
+import ItemList from "./ItemList";
 
-  // Estado que almacena los productos.
+const ItemListContainer = () => {
+  // Estado de los productos.
   const [products, setProducts] = useState([]);
 
-  // Estado que indica si estamos cargando.
+  // Estado de carga.
   const [loading, setLoading] = useState(true);
 
-  // Estado que almacena posibles errores.
+  // Estado de error.
   const [error, setError] = useState(null);
 
-  // Ejecutamos el efecto cuando se monta
-  // el componente.
   useEffect(() => {
+    // Referencia a la colección de productos.
+    const productsCollection = collection(db, "products");
 
-    // Creamos un controlador para cancelar
-    // la petición si el componente se desmonta.
-    const controller = new AbortController();
+    // Nos suscribimos a los cambios de Firestore.
+    const unsubscribe = onSnapshot(
+      productsCollection,
 
-    // Función asincrónica para obtener productos.
-    const getProducts = async () => {
+      // Se ejecuta cuando recibimos información.
+      (snapshot) => {
+        const productsData = snapshot.docs.map((document) => ({
+          id: document.id,
+          ...document.data(),
+        }));
 
-      try {
-
-        setLoading(true);
+        setProducts(productsData);
+        setLoading(false);
         setError(null);
+      },
 
-        // Solicitamos los productos al archivo JSON.
-        const response = await fetch(
-          '/data/productos.json',
-          { signal: controller.signal }
-        );
+      // Se ejecuta cuando ocurre un error.
+      (error) => {
+        console.error("Error al obtener productos:", error);
 
-        // Verificamos que la respuesta sea correcta.
-        if (!response.ok) {
-          throw new Error(
-            'No se pudieron obtener los productos.'
-          );
-        }
+        setError("No se pudieron cargar los productos.");
 
-        // Convertimos la respuesta a formato JSON.
-        const data = await response.json();
+        setLoading(false);
+      },
+    );
 
-        // Guardamos los productos en el estado.
-        setProducts(data);
-
-      } catch (error) {
-
-        // Ignoramos los errores de cancelación.
-        if (error.name !== 'AbortError') {
-          setError(error.message);
-        }
-
-      } finally {
-
-        // Finalizamos la carga si no se canceló
-        // la petición.
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-
-      }
-
-    };
-
-    // Ejecutamos la función.
-    getProducts();
-
-    // Limpieza del efecto.
+    // Cancelamos la suscripción al desmontar el componente.
     return () => {
-      controller.abort();
+      unsubscribe();
     };
-
   }, []);
 
-  // Mientras obtenemos los productos.
+  // Estado de carga.
   if (loading) {
     return <p>Cargando productos...</p>;
   }
 
-  // Si ocurrió un error.
+  // Estado de error.
   if (error) {
-    return <p>Error: {error}</p>;
+    return <p role="alert">{error}</p>;
   }
 
-  // Si no existen productos.
+  // Si no hay productos.
   if (products.length === 0) {
     return <p>No hay productos disponibles.</p>;
   }
 
-  // Mostramos el catálogo.
   return (
-    <section className="products-section">
-
-      <div className="products-heading">
-
-        <span>CATÁLOGO</span>
-
-        <h2>Nuestros productos</h2>
-
-        <p>
-          Descubrí nuestra selección de productos tecnológicos.
-        </p>
-
-      </div>
+    <section className="products-container">
+      <h2>Nuestros productos</h2>
 
       <ItemList products={products} />
-
     </section>
   );
-}
+};
 
 export default ItemListContainer;

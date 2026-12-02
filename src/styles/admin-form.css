@@ -1,0 +1,129 @@
+
+/* LAYOUT ADMINISTRATIVO */
+.admin-layout {
+  min-height: 100vh;
+  background: #f4f6fa;
+}
+
+/* ENCABEZADO ADMINISTRATIVO */
+.admin-header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.admin-header nav a {
+  color: black;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.admin-header nav a:hover {
+  color: #93c5fd;
+}
+
+/* CONTENEDOR DEL FORMULARIO */
+.admin-form-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 32px;
+  background: white;
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.admin-form-container h2 {
+  margin: 0 0 25px;
+  color: #172033;
+  font-size: 24px;
+}
+
+/* FORMULARIO */
+.admin-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-form-container label {
+  margin-top: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-form-container input,
+.admin-form-container textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-form-container textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admin-form-container input:focus,
+.admin-form-container textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* BOTÓN GUARDAR */
+.admin-form-container button {
+  margin-top: 18px;
+  padding: 13px 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.admin-form-container button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.admin-form-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MENSAJES */
+.admin-form-container p[role="status"] {
+  padding: 12px;
+  background: #f0fdf4;
+  color: #15803d;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.admin-form-container p[role="alert"] {
+  padding: 12px;
+  background: #fff1f2;
+  color: #be123c;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .admin-form-container {
+    margin: 20px 15px;
+    padding: 22px;
+  }
+}
