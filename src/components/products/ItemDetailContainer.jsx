@@ -7,7 +7,7 @@ import { doc, onSnapshot } from 'firebase/firestore';
 
 import { db } from '../../firebase/config';
 
-import ItemDetail from './itemDetail';
+import ItemDetail from './ItemDetail';
 
 const ItemDetailContainer = () => {
 
