@@ -90,7 +90,7 @@ Para facilitar la evaluación y las pruebas del proyecto, se dispone de una cuen
 
 **URL del panel:**
 
-https://TU-DOMINIO.vercel.app/admin/login
+https://talento-tech-react-js-phi.vercel.app/admin/login
 
 **Credenciales de demostración:**
 
